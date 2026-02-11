@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Para Ti Preciosa ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#111;
+    color:white;
+}
+
+.section{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:5%;
+    position:absolute;
+    top:0;
+    left:100%;
+    transition:all .9s ease;
+}
+
+.section.active{
+    left:0;
+}
+
+.left, .right{
+    width:45%;
+}
+
+.right{
+    font-size:2rem;
+    line-height:1.6;
+}
+
+img{
+    max-width:100%;
+    animation: fadeIn 2s ease forwards, float 4s ease-in-out infinite;
+    opacity:0;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+}
+
+/* Botón navegación */
+.nextBtn{
+    position:absolute;
+    right:30px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#ff4d6d;
+    border:none;
+    padding:15px 20px;
+    border-radius:50px;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    z-index:10;
+}
+
+/* Pantalla 3 hilo rojo */
+#threadCanvas{
+    position:absolute;
+    left:0;
+    top:0;
+}
+
+/* ====== CARTA ESTILO ANTIGUO ====== */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Cormorant+Garamond:wght@500&display=swap');
+
+.section.letterSection{
+    overflow-y:auto;
+    justify-content:center;
+    align-items:flex-start;
+    padding-top:60px;
+    padding-bottom:60px;
+}
+
+.letter{
+    width:70%;
+    max-width:900px;
+    min-height:70vh;
+    background: #fdf6e3;
+    background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+    background-size: 4px 4px;
+    border: 1px solid #e0d2b8;
+    border-radius: 6px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    padding:60px;
+    font-family: 'Cormorant Garamond', serif;
+    color:#4b3b2a;
+    font-size:1.5rem;
+    line-height:2;
+    position:relative;
+}
+
+/* Efecto bordes envejecidos */
+.letter:before{
+    content:'';
+    position:absolute;
+    inset:0;
+    border-radius:6px;
+    box-shadow: inset 0 0 60px rgba(0,0,0,.15);
+    pointer-events:none;
+}
+
+/* Título manuscrito */
+.letter h2{
+    font-family: 'Dancing Script', cursive;
+    font-size:2.5rem;
+    margin-bottom:25px;
+}
+
+/* Fondo corazones más sutil */
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+    top:0;
+    left:0;
+    opacity:.25;
+}
+
+.heart{
+    position:absolute;
+    font-size:18px;
+    animation:rise 10s linear infinite;
+    color:#ff4d6d;
+}
+
+@keyframes rise{
+    from{transform:translateY(110vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* Opciones centradas */
+.options{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    align-items:center;
+}
+
+.optionBtn{
+    padding:14px 20px;
+    font-size:20px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    min-width:260px;
+}
+
+.yesMain{background:#c0392b;color:white;}
+.fake{background:#eee;}
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla 1 -->
+<div class="section active">
+    <div class="left">
+        <img src="flores.png" alt="Ramo">
+    </div>
+    <div class="right">
+        Mi amor, es increíble el cómo coincidimos en este preciso momento, el tiempo supo cómo hacerlo posible...
+    </div>
+    <button class="nextBtn" onclick="next()">➡</button>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="section">
+    <div class="left">
+        <img src="pareja.png" alt="Nosotros">
+    </div>
+    <div class="right">
+        Será ¿Destino? o ¿Casualidad?
+    </div>
+    <button class="nextBtn" onclick="next()">➡</button>
+</div>
+
+<!-- Pantalla 3 -->
+<div class="section">
+    <canvas id="threadCanvas"></canvas>
+    <div class="right" style="margin-left:auto;">
+        Existe una leyenda que habla de un hilo rojo invisible que une a las almas destinadas a encontrarse; ahora sé que el nuestro nos guió hasta coincidir, conocernos y enamorarnos.
+    </div>
+    <button class="nextBtn" onclick="next()">➡</button>
+</div>
+
+<!-- Pantalla 4 -->
+<div class="section letterSection">
+    <div class="hearts"></div>
+    <div class="letter">
+        <h2>Para ti, mi amor</h2>
+        Mi princesa hermosa, desde que llegaste a mi vida, he sentido que nuestra historia no comenzó el día en que nos conocimos, sino mucho antes, en algún punto invisible donde el destino ya había decidido que nuestros caminos debían cruzarse.
+        <br><br>
+        A veces pienso en todas las coincidencias que tuvieron que alinearse para que estuviéramos en el mismo lugar, en el mismo momento, con el corazón dispuesto a reconocer algo que ya parecía escrito; como si existiera ese hilo rojo del que habla la leyenda, guiándonos pacientemente, acercándonos paso a paso, hasta que por fin nuestras miradas se encontraron y todo cobró sentido.
+        <br><br>
+        Contigo entendí que hay personas que llegan para quedarse, que no necesitan forzar nada porque la conexión simplemente fluye, natural, sincera e inevitable; me gusta cómo transformas mis días con tu presencia, cómo una conversación contigo puede cambiar por completo mi ánimo, y cómo, sin darte cuenta, te has vuelto parte esencial de mi tranquilidad y de mi alegría.
+        <br><br>
+        Nuestra historia aún tiene muchas páginas por escribir, muchos momentos por compartir y muchas sonrisas por regalarnos... y por todo lo anterior...
+    </div>
+    <button class="nextBtn" onclick="next()">➡</button>
+</div>
+
+<!-- Pantalla 5 -->
+<div class="section letterSection">
+    <div class="hearts"></div>
+    <div class="letter">
+        <h2>Una pregunta importante...</h2>
+        ¿Quieres ser mi San Valentin?
+        <div class="options">
+            <button class="optionBtn yesMain" onclick="accept()">¡Por supuesto que sí!</button>
+            <button class="optionBtn fake" onmouseover="move(this)">Sí</button>
+            <button class="optionBtn fake" onmouseover="move(this)">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- Pantalla 6 -->
+<div class="section letterSection">
+    <div class="hearts"></div>
+    <div class="letter">
+        <h2>Entonces...</h2>
+        Mi princesa hermosa, este sábado 14, ponte linda que pasaré por ti después de tus clases ♡, aunque ya eres preciosa, así que no necesitarás mucho esfuerzo ♡. Te quiero mucho ♡.
+    </div>
+</div>
+
+<script>
+let index = 0;
+const sections = document.querySelectorAll('.section');
+
+function next(){
+    sections[index].classList.remove('active');
+    index++;
+    sections[index].classList.add('active');
+}
+
+/* Corazones */
+function createHeart(){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random()*100+'vw';
+    heart.innerText = '❤';
+    document.querySelectorAll('.hearts').forEach(h=>h.appendChild(heart));
+    setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,300);
+
+/* Botones que se mueven */
+function move(btn){
+    btn.style.position='absolute';
+    btn.style.top=Math.random()*80+'%';
+    btn.style.left=Math.random()*80+'%';
+}
+
+function accept(){
+    next();
+}
+
+/* Hilo rojo */
+const canvas = document.getElementById('threadCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let t = 0;
+function drawThread(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.beginPath();
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 3;
+    for(let y=0; y<canvas.height; y+=10){
+        let x = 150 + Math.sin((y+t)/40)*30;
+        ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    t+=2;
+    requestAnimationFrame(drawThread);
+}
+drawThread();
+</script>
+
+</body>
+</html>
