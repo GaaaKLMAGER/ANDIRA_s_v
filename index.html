@@ -60,7 +60,6 @@ img{
     50%{transform:translateY(-15px);}
 }
 
-/* Botón navegación */
 .nextBtn{
     position:absolute;
     right:30px;
@@ -76,14 +75,13 @@ img{
     z-index:10;
 }
 
-/* Pantalla 3 hilo rojo */
+
 #threadCanvas{
     position:absolute;
     left:0;
     top:0;
 }
 
-/* ====== CARTA ESTILO ANTIGUO ====== */
 
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Cormorant+Garamond:wght@500&display=swap');
 
@@ -113,7 +111,6 @@ img{
     position:relative;
 }
 
-/* Efecto bordes envejecidos */
 .letter:before{
     content:'';
     position:absolute;
@@ -123,14 +120,12 @@ img{
     pointer-events:none;
 }
 
-/* Título manuscrito */
 .letter h2{
     font-family: 'Dancing Script', cursive;
     font-size:2.5rem;
     margin-bottom:25px;
 }
 
-/* Fondo corazones más sutil */
 .hearts{
     position:fixed;
     width:100%;
@@ -154,7 +149,6 @@ img{
     to{transform:translateY(-10vh);}
 }
 
-/* Opciones centradas */
 .options{
     margin-top:40px;
     display:flex;
@@ -179,7 +173,6 @@ img{
 
 <body>
 
-<!-- Pantalla 1 -->
 <div class="section active">
     <div class="left">
         <img src="flores.png" alt="Ramo">
@@ -190,7 +183,6 @@ img{
     <button class="nextBtn" onclick="next()">➡</button>
 </div>
 
-<!-- Pantalla 2 -->
 <div class="section">
     <div class="left">
         <img src="pareja.png" alt="Nosotros">
@@ -201,7 +193,6 @@ img{
     <button class="nextBtn" onclick="next()">➡</button>
 </div>
 
-<!-- Pantalla 3 -->
 <div class="section">
     <canvas id="threadCanvas"></canvas>
     <div class="right" style="margin-left:auto;">
@@ -210,7 +201,6 @@ img{
     <button class="nextBtn" onclick="next()">➡</button>
 </div>
 
-<!-- Pantalla 4 -->
 <div class="section letterSection">
     <div class="hearts"></div>
     <div class="letter">
@@ -226,7 +216,6 @@ img{
     <button class="nextBtn" onclick="next()">➡</button>
 </div>
 
-<!-- Pantalla 5 -->
 <div class="section letterSection">
     <div class="hearts"></div>
     <div class="letter">
@@ -240,7 +229,6 @@ img{
     </div>
 </div>
 
-<!-- Pantalla 6 -->
 <div class="section letterSection">
     <div class="hearts"></div>
     <div class="letter">
@@ -259,7 +247,6 @@ function next(){
     sections[index].classList.add('active');
 }
 
-/* Corazones */
 function createHeart(){
     const heart = document.createElement('div');
     heart.classList.add('heart');
@@ -270,7 +257,6 @@ function createHeart(){
 }
 setInterval(createHeart,300);
 
-/* Botones que se mueven */
 function move(btn){
     btn.style.position='absolute';
     btn.style.top=Math.random()*80+'%';
@@ -281,7 +267,6 @@ function accept(){
     next();
 }
 
-/* Hilo rojo */
 const canvas = document.getElementById('threadCanvas');
 const ctx = canvas.getContext('2d');
 canvas.width = window.innerWidth;
