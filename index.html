@@ -1,308 +1,471 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Para Ti Preciosa ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --primary-color: #e91e63; 
+            --bg-color: #fce4ec; 
+            --text-color: #4a4a4a;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-body{
-    overflow:hidden;
-    background:#111;
-    color:white;
-}
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden; 
+            height: 100vh;
+            width: 100vw;
+        }
 
-.section{
-    width:100vw;
-    height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:5%;
-    position:absolute;
-    top:0;
-    left:100%;
-    transition:all .9s ease;
-}
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
 
-.section.active{
-    left:0;
-}
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
 
-.left, .right{
-    width:45%;
-}
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease;
+            padding: 20px;
+            background: var(--bg-color);
+            flex-direction: row; 
+        }
 
-.right{
-    font-size:2rem;
-    line-height:1.6;
-}
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
 
-img{
-    max-width:100%;
-    animation: fadeIn 2s ease forwards, float 4s ease-in-out infinite;
-    opacity:0;
-}
+        .half {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            height: 100%;
+            text-align: center;
+        }
 
-@keyframes fadeIn{
-    to{opacity:1;}
-}
+        .text-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 500px;
+        }
 
-@keyframes float{
-    0%,100%{transform:translateY(0px);}
-    50%{transform:translateY(-15px);}
-}
+        img {
+            max-width: 80%;
+            max-height: 70vh;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+        }
 
-/* Botón navegación */
-.nextBtn{
-    position:absolute;
-    right:30px;
-    top:50%;
-    transform:translateY(-50%);
-    background:#ff4d6d;
-    border:none;
-    padding:15px 20px;
-    border-radius:50px;
-    color:white;
-    cursor:pointer;
-    font-size:16px;
-    z-index:10;
-}
+        .nav-btn {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-/* Pantalla 3 hilo rojo */
-#threadCanvas{
-    position:absolute;
-    left:0;
-    top:0;
-}
+        .nav-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
 
-/* ====== CARTA ESTILO ANTIGUO ====== */
+        #slide1 .half:first-child img {
+            animation: floatIn 1.5s ease-out forwards;
+        }
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(50px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
 
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Cormorant+Garamond:wght@500&display=swap');
+        .red-thread-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .thread-svg {
+            width: 80%;
+            height: 100%;
+        }
+        
+        .thread-path {
+            stroke: red;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawThread 3s ease-in-out forwards infinite;
+        }
 
-.section.letterSection{
-    overflow-y:auto;
-    justify-content:center;
-    align-items:flex-start;
-    padding-top:60px;
-    padding-bottom:60px;
-}
+        @keyframes drawThread {
+            0% { stroke-dashoffset: 1000; }
+            50% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -1000; }
+        }
 
-.letter{
-    width:70%;
-    max-width:900px;
-    min-height:70vh;
-    background: #fdf6e3;
-    background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
-    background-size: 4px 4px;
-    border: 1px solid #e0d2b8;
-    border-radius: 6px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.35);
-    padding:60px;
-    font-family: 'Cormorant Garamond', serif;
-    color:#4b3b2a;
-    font-size:1.5rem;
-    line-height:2;
-    position:relative;
-}
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
 
-/* Efecto bordes envejecidos */
-.letter:before{
-    content:'';
-    position:absolute;
-    inset:0;
-    border-radius:6px;
-    box-shadow: inset 0 0 60px rgba(0,0,0,.15);
-    pointer-events:none;
-}
+        .heart {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: red;
+            transform: rotate(45deg);
+            animation: floatUp linear infinite;
+            opacity: 0.85;
+        }
 
-/* Título manuscrito */
-.letter h2{
-    font-family: 'Dancing Script', cursive;
-    font-size:2.5rem;
-    margin-bottom:25px;
-}
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: red;
+            border-radius: 50%;
+        }
 
-/* Fondo corazones más sutil */
-.hearts{
-    position:fixed;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    z-index:-1;
-    top:0;
-    left:0;
-    opacity:.25;
-}
+        .heart::before {
+            top: -9px;
+            left: 0;
+        }
 
-.heart{
-    position:absolute;
-    font-size:18px;
-    animation:rise 10s linear infinite;
-    color:#ff4d6d;
-}
+        .heart::after {
+            left: -9px;
+            top: 0;
+        }
 
-@keyframes rise{
-    from{transform:translateY(110vh);}
-    to{transform:translateY(-10vh);}
-}
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh) rotate(45deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-10vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
 
-/* Opciones centradas */
-.options{
-    margin-top:40px;
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-    align-items:center;
-}
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
 
-.optionBtn{
-    padding:14px 20px;
-    font-size:20px;
-    cursor:pointer;
-    border:none;
-    border-radius:8px;
-    min-width:260px;
-}
+        
+        .options-container {
+            position: relative;
+            width: 100%;
+            height: 350px; 
+            display: flex;
+            justify-content: center; 
+            align-items: flex-start; 
+            padding-top: 20px;
+        }
 
-.yesMain{background:#c0392b;color:white;}
-.fake{background:#eee;}
-</style>
+        .btn-option {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            width: 200px;
+        }
+
+        .btn-yes {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.4);
+            z-index: 20; 
+            position: relative; 
+        }
+
+        .btn-trick {
+            background-color: #e0e0e0; 
+            position: absolute; 
+            z-index: 10;
+        }
+
+        #btn-no-1 {
+            top: 150px;
+            left: 10%; 
+        }
+
+        #btn-no-2 {
+            top: 150px; 
+            right: 10%;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                flex-direction: column; 
+            }
+            
+            .half {
+                width: 100%;
+                padding: 10px;
+            }
+
+            img {
+                max-height: 40vh; 
+            }
+
+            .nav-btn {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+                transform: none;
+            }
+            .nav-btn:hover {
+                transform: scale(1.1);
+            }
+
+            .card p {
+                font-size: 0.9rem; 
+            }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            
+            .text-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- Pantalla 1 -->
-<div class="section active">
-    <div class="left">
-        <img src="flores.png" alt="Ramo">
-    </div>
-    <div class="right">
-        Mi amor, es increíble el cómo coincidimos en este preciso momento, el tiempo supo cómo hacerlo posible...
-    </div>
-    <button class="nextBtn" onclick="next()">➡</button>
-</div>
+    <button class="nav-btn" id="nextBtn" onclick="nextSlide()">&#10140;</button>
 
-<!-- Pantalla 2 -->
-<div class="section">
-    <div class="left">
-        <img src="pareja.png" alt="Nosotros">
-    </div>
-    <div class="right">
-        Será ¿Destino? o ¿Casualidad?
-    </div>
-    <button class="nextBtn" onclick="next()">➡</button>
-</div>
+    <div class="container">
 
-<!-- Pantalla 3 -->
-<div class="section">
-    <canvas id="threadCanvas"></canvas>
-    <div class="right" style="margin-left:auto;">
-        Existe una leyenda que habla de un hilo rojo invisible que une a las almas destinadas a encontrarse; ahora sé que el nuestro nos guió hasta coincidir, conocernos y enamorarnos.
-    </div>
-    <button class="nextBtn" onclick="next()">➡</button>
-</div>
-
-<!-- Pantalla 4 -->
-<div class="section letterSection">
-    <div class="hearts"></div>
-    <div class="letter">
-        <h2>Para ti, mi amor</h2>
-        Mi princesa hermosa, desde que llegaste a mi vida, he sentido que nuestra historia no comenzó el día en que nos conocimos, sino mucho antes, en algún punto invisible donde el destino ya había decidido que nuestros caminos debían cruzarse.
-        <br><br>
-        A veces pienso en todas las coincidencias que tuvieron que alinearse para que estuviéramos en el mismo lugar, en el mismo momento, con el corazón dispuesto a reconocer algo que ya parecía escrito; como si existiera ese hilo rojo del que habla la leyenda, guiándonos pacientemente, acercándonos paso a paso, hasta que por fin nuestras miradas se encontraron y todo cobró sentido.
-        <br><br>
-        Contigo entendí que hay personas que llegan para quedarse, que no necesitan forzar nada porque la conexión simplemente fluye, natural, sincera e inevitable; me gusta cómo transformas mis días con tu presencia, cómo una conversación contigo puede cambiar por completo mi ánimo, y cómo, sin darte cuenta, te has vuelto parte esencial de mi tranquilidad y de mi alegría.
-        <br><br>
-        Nuestra historia aún tiene muchas páginas por escribir, muchos momentos por compartir y muchas sonrisas por regalarnos... y por todo lo anterior...
-    </div>
-    <button class="nextBtn" onclick="next()">➡</button>
-</div>
-
-<!-- Pantalla 5 -->
-<div class="section letterSection">
-    <div class="hearts"></div>
-    <div class="letter">
-        <h2>Una pregunta importante...</h2>
-        ¿Quieres ser mi San Valentin?
-        <div class="options">
-            <button class="optionBtn yesMain" onclick="accept()">¡Por supuesto que sí!</button>
-            <button class="optionBtn fake" onmouseover="move(this)">Sí</button>
-            <button class="optionBtn fake" onmouseover="move(this)">No</button>
+        <div class="slide active" id="slide1">
+            <div class="half">
+                <img src="flores.png" alt="Ramo de flores" id="flowers-img">
+            </div>
+            <div class="half">
+                <div class="text-content">
+                    <h1>¡Hola mi vida!</h1>
+                    <p>"Mi amor, es increíble el cómo coincidimos en este preciso momento, el tiempo supo cómo hacerlo posible..."</p>
+                </div>
+            </div>
         </div>
+
+        <div class="slide" id="slide2">
+            <div class="half">
+                <img src="pareja.png" alt="Nosotros">
+            </div>
+            <div class="half">
+                <div class="text-content">
+                    <h2>¿Será Destino o Casualidad?</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide3">
+            <div class="half">
+                <div class="red-thread-container">
+                    <svg class="thread-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+                        <path class="thread-path" d="M0,50 C50,20 80,80 120,50 S180,20 200,50" />
+                    </svg>
+                    <div style="position:absolute; left: 10px; font-size:20px;">❤️</div>
+                    <div style="position:absolute; right: 10px; font-size:20px;">❤️</div>
+                </div>
+            </div>
+            <div class="half">
+                <div class="text-content">
+                    <p>"Existe una leyenda que habla de un hilo rojo invisible que une a las almas destinadas a encontrarse; ahora sé que el nuestro nos guió hasta coincidir, conocernos y enamorarnos."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide4">
+            <div class="hearts-bg" id="bg-hearts-4"></div> <div class="card">
+                <h2>Para mi princesa:</h2>
+                <p>Mi princesa hermosa, desde que llegaste a mi vida, he sentido que nuestra historia no comenzó el día en que nos conocimos, sino mucho antes, en algún punto invisible donde el destino ya había decidido que nuestros caminos debían cruzarse.</p>
+                <p>A veces pienso en todas las coincidencias que tuvieron que alinearse para que estuviéramos en el mismo lugar, en el mismo momento, con el corazón dispuesto a reconocer algo que ya parecía escrito; como si existiera ese hilo rojo del que habla la leyenda, guiándonos pacientemente, acercándonos paso a paso, hasta que por fin nuestras miradas se encontraron y todo cobró sentido.</p>
+                <p>Contigo entendí que hay personas que llegan para quedarse, que no necesitan forzar nada porque la conexión simplemente fluye, natural, sincera e inevitable; me gusta cómo transformas mis días con tu presencia, cómo una conversación contigo puede cambiar por completo mi ánimo, y cómo, sin darte cuenta, te has vuelto parte esencial de mi tranquilidad y de mi alegría.</p>
+                <p>Nuestra historia aún tiene muchas páginas por escribir, muchos momentos por compartir y muchas sonrisas por regalarnos... y por todo lo anterior...</p>
+            </div>
+        </div>
+
+        <div class="slide" id="slide5">
+            <div class="hearts-bg" id="bg-hearts-5"></div>
+            <div class="card" style="text-align: center; overflow: hidden; display: flex; flex-direction: column; align-items: center;">
+                <h2>¿Quieres ser mi San Valentin? 🌹</h2>
+                
+                <div class="options-container">
+                    <button class="btn-option btn-yes" onclick="accepted()">¡Por supuesto que sí!</button>
+                    
+                    <button class="btn-option btn-trick" id="btn-no-1">Sí</button>
+                    <button class="btn-option btn-trick" id="btn-no-2">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide6">
+            <div class="hearts-bg" id="bg-hearts-6"></div>
+            <div class="card">
+                <h2>¡Sabía que dirías que sí! 😍</h2>
+                <p>"Mi princesa hermosa, este sábado 14, ponte linda que pasaré por ti después de tus clases ♡, aunque ya eres preciosa, así que no necesitarás mucho esfuerzo ♡.</p>
+                <p style="text-align: center; font-weight: bold; font-size: 1.5rem;">Te quiero mucho ♡.</p>
+            </div>
+        </div>
+
     </div>
-</div>
 
-<!-- Pantalla 6 -->
-<div class="section letterSection">
-    <div class="hearts"></div>
-    <div class="letter">
-        <h2>Entonces...</h2>
-        Mi princesa hermosa, este sábado 14, ponte linda que pasaré por ti después de tus clases ♡, aunque ya eres preciosa, así que no necesitarás mucho esfuerzo ♡. Te quiero mucho ♡.
-    </div>
-</div>
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const nextBtn = document.getElementById('nextBtn');
 
-<script>
-let index = 0;
-const sections = document.querySelectorAll('.section');
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if(index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
 
-function next(){
-    sections[index].classList.remove('active');
-    index++;
-    sections[index].classList.add('active');
-}
+            if (currentSlide === 4 || currentSlide === 5) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'flex';
+            }
+        }
 
-/* Corazones */
-function createHeart(){
-    const heart = document.createElement('div');
-    heart.classList.add('heart');
-    heart.style.left = Math.random()*100+'vw';
-    heart.innerText = '❤';
-    document.querySelectorAll('.hearts').forEach(h=>h.appendChild(heart));
-    setTimeout(()=>heart.remove(),8000);
-}
-setInterval(createHeart,300);
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
 
-/* Botones que se mueven */
-function move(btn){
-    btn.style.position='absolute';
-    btn.style.top=Math.random()*80+'%';
-    btn.style.left=Math.random()*80+'%';
-}
+        function createHearts(containerId) {
+            const container = document.getElementById(containerId);
+            const heartCount = 15; 
 
-function accept(){
-    next();
-}
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(heart);
+            }
+        }
 
-/* Hilo rojo */
-const canvas = document.getElementById('threadCanvas');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+        createHearts('bg-hearts-4');
+        createHearts('bg-hearts-5');
+        createHearts('bg-hearts-6');
 
-let t = 0;
-function drawThread(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.beginPath();
-    ctx.strokeStyle = "red";
-    ctx.lineWidth = 3;
-    for(let y=0; y<canvas.height; y+=10){
-        let x = 150 + Math.sin((y+t)/40)*30;
-        ctx.lineTo(x,y);
-    }
-    ctx.stroke();
-    t+=2;
-    requestAnimationFrame(drawThread);
-}
-drawThread();
-</script>
 
+        const trickBtns = document.querySelectorAll('.btn-trick');
+
+        function moveButton(btn) {
+            const container = document.querySelector('.options-container');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+
+            const safeTop = 80; 
+            
+            const maxTop = containerRect.height - btnRect.height; 
+            const maxLeft = containerRect.width - btnRect.width;
+
+            const newTop = Math.random() * (maxTop - safeTop) + safeTop;
+            const newLeft = Math.random() * maxLeft;
+
+            btn.style.top = newTop + 'px';
+            btn.style.left = newLeft + 'px';
+        }
+
+        trickBtns.forEach(btn => {
+            btn.addEventListener('mouseenter', () => moveButton(btn));
+            btn.addEventListener('touchstart', (e) => {
+                e.preventDefault(); 
+                moveButton(btn);
+            });
+        });
+
+        function accepted() {
+            currentSlide++; 
+            updateSlides();
+        }
+
+    </script>
 </body>
 </html>
