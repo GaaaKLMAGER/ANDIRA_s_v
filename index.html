@@ -3,62 +3,34 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Para Ti Preciosa ❤️</title>
+<title>Para Ti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-body{
-    overflow:hidden;
-    background:#111;
-    color:white;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#111;color:white;overflow:hidden}
 
 .section{
     width:100vw;
     height:100vh;
+    position:absolute;
+    top:0;
+    left:100%;
     display:flex;
     align-items:center;
     justify-content:space-between;
     padding:5%;
-    position:absolute;
-    top:0;
-    left:100%;
-    transition:all .9s ease;
+    transition:.9s ease;
 }
+.section.active{left:0;}
 
-.section.active{
-    left:0;
-}
+.left,.right{width:45%;}
+.right{font-size:2rem;line-height:1.6;}
 
-.left, .right{
-    width:45%;
-}
-
-.right{
-    font-size:2rem;
-    line-height:1.6;
-}
-
-img{
-    max-width:100%;
-    animation: fadeIn 2s ease forwards, float 4s ease-in-out infinite;
-    opacity:0;
-}
-
-@keyframes fadeIn{
-    to{opacity:1;}
-}
-
-@keyframes float{
-    0%,100%{transform:translateY(0px);}
-    50%{transform:translateY(-15px);}
-}
+img{max-width:100%;opacity:0;animation:fadeIn 2s forwards,float 4s ease-in-out infinite;}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
 
 .nextBtn{
     position:absolute;
@@ -71,57 +43,41 @@ img{
     border-radius:50px;
     color:white;
     cursor:pointer;
-    font-size:16px;
-    z-index:10;
 }
 
-
-#threadCanvas{
-    position:absolute;
-    left:0;
-    top:0;
-}
-
-
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Cormorant+Garamond:wght@500&display=swap');
+#threadCanvas{position:absolute;left:0;top:0}
 
 .section.letterSection{
     overflow-y:auto;
     justify-content:center;
     align-items:flex-start;
-    padding-top:60px;
-    padding-bottom:60px;
+    padding:60px 20px;
+    height:auto;
+    min-height:100vh;
 }
 
 .letter{
     width:70%;
     max-width:900px;
-    min-height:70vh;
-    background: #fdf6e3;
-    background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
-    background-size: 4px 4px;
-    border: 1px solid #e0d2b8;
-    border-radius: 6px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    background:#fdf6e3;
+    border:1px solid #e0d2b8;
+    border-radius:6px;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
     padding:60px;
-    font-family: 'Cormorant Garamond', serif;
+    font-family:'Cormorant Garamond',serif;
     color:#4b3b2a;
     font-size:1.5rem;
     line-height:2;
     position:relative;
 }
-
 .letter:before{
     content:'';
     position:absolute;
     inset:0;
-    border-radius:6px;
-    box-shadow: inset 0 0 60px rgba(0,0,0,.15);
-    pointer-events:none;
+    box-shadow:inset 0 0 60px rgba(0,0,0,.15);
 }
-
 .letter h2{
-    font-family: 'Dancing Script', cursive;
+    font-family:'Dancing Script',cursive;
     font-size:2.5rem;
     margin-bottom:25px;
 }
@@ -130,23 +86,19 @@ img{
     position:fixed;
     width:100%;
     height:100%;
-    overflow:hidden;
-    z-index:-1;
     top:0;
     left:0;
     opacity:.25;
+    z-index:-1;
 }
-
 .heart{
     position:absolute;
-    font-size:18px;
     animation:rise 10s linear infinite;
     color:#ff4d6d;
 }
-
 @keyframes rise{
-    from{transform:translateY(110vh);}
-    to{transform:translateY(-10vh);}
+    from{transform:translateY(110vh)}
+    to{transform:translateY(-10vh)}
 }
 
 .options{
@@ -156,27 +108,41 @@ img{
     gap:18px;
     align-items:center;
 }
-
 .optionBtn{
     padding:14px 20px;
     font-size:20px;
-    cursor:pointer;
     border:none;
     border-radius:8px;
+    cursor:pointer;
     min-width:260px;
 }
-
 .yesMain{background:#c0392b;color:white;}
 .fake{background:#eee;}
+
+@media (max-width:768px){
+    .section{flex-direction:column;text-align:center;padding:20px}
+    .left,.right{width:100%}
+    .right{font-size:1.4rem;margin-top:20px}
+    img{max-width:80%;margin:auto}
+    .nextBtn{
+        top:auto;
+        bottom:25px;
+        right:50%;
+        transform:translateX(50%);
+    }
+    .letter{
+        width:92%;
+        padding:25px;
+        font-size:1.1rem;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <div class="section active">
-    <div class="left">
-        <img src="flores.png" alt="Ramo">
-    </div>
+    <div class="left"><img src="flores.png"></div>
     <div class="right">
         Mi amor, es increíble el cómo coincidimos en este preciso momento, el tiempo supo cómo hacerlo posible...
     </div>
@@ -184,12 +150,8 @@ img{
 </div>
 
 <div class="section">
-    <div class="left">
-        <img src="pareja.png" alt="Nosotros">
-    </div>
-    <div class="right">
-        Será ¿Destino? o ¿Casualidad?
-    </div>
+    <div class="left"><img src="pareja.png"></div>
+    <div class="right">Será ¿Destino? o ¿Casualidad?</div>
     <button class="nextBtn" onclick="next()">➡</button>
 </div>
 
@@ -205,13 +167,9 @@ img{
     <div class="hearts"></div>
     <div class="letter">
         <h2>Para ti, mi amor</h2>
-        Mi princesa hermosa, desde que llegaste a mi vida, he sentido que nuestra historia no comenzó el día en que nos conocimos, sino mucho antes, en algún punto invisible donde el destino ya había decidido que nuestros caminos debían cruzarse.
+        Mi princesa hermosa, desde que llegaste a mi vida...
         <br><br>
-        A veces pienso en todas las coincidencias que tuvieron que alinearse para que estuviéramos en el mismo lugar, en el mismo momento, con el corazón dispuesto a reconocer algo que ya parecía escrito; como si existiera ese hilo rojo del que habla la leyenda, guiándonos pacientemente, acercándonos paso a paso, hasta que por fin nuestras miradas se encontraron y todo cobró sentido.
-        <br><br>
-        Contigo entendí que hay personas que llegan para quedarse, que no necesitan forzar nada porque la conexión simplemente fluye, natural, sincera e inevitable; me gusta cómo transformas mis días con tu presencia, cómo una conversación contigo puede cambiar por completo mi ánimo, y cómo, sin darte cuenta, te has vuelto parte esencial de mi tranquilidad y de mi alegría.
-        <br><br>
-        Nuestra historia aún tiene muchas páginas por escribir, muchos momentos por compartir y muchas sonrisas por regalarnos... y por todo lo anterior...
+        Nuestra historia aún tiene muchas páginas por escribir...
     </div>
     <button class="nextBtn" onclick="next()">➡</button>
 </div>
@@ -233,13 +191,13 @@ img{
     <div class="hearts"></div>
     <div class="letter">
         <h2>Entonces...</h2>
-        Mi princesa hermosa, este sábado 14, ponte linda que pasaré por ti después de tus clases ♡, aunque ya eres preciosa, así que no necesitarás mucho esfuerzo ♡. Te quiero mucho ♡.
+        Mi princesa hermosa, este sábado 14, ponte linda que pasaré por ti después de tus clases ♡...
     </div>
 </div>
 
 <script>
-let index = 0;
-const sections = document.querySelectorAll('.section');
+let index=0;
+const sections=document.querySelectorAll('.section');
 
 function next(){
     sections[index].classList.remove('active');
@@ -247,15 +205,7 @@ function next(){
     sections[index].classList.add('active');
 }
 
-function createHeart(){
-    const heart = document.createElement('div');
-    heart.classList.add('heart');
-    heart.style.left = Math.random()*100+'vw';
-    heart.innerText = '❤';
-    document.querySelectorAll('.hearts').forEach(h=>h.appendChild(heart));
-    setTimeout(()=>heart.remove(),8000);
-}
-setInterval(createHeart,300);
+function accept(){next();}
 
 function move(btn){
     btn.style.position='absolute';
@@ -263,30 +213,41 @@ function move(btn){
     btn.style.left=Math.random()*80+'%';
 }
 
-function accept(){
-    next();
+function heart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*100+'vw';
+    h.innerText='❤';
+    document.querySelectorAll('.hearts').forEach(e=>e.appendChild(h));
+    setTimeout(()=>h.remove(),10000);
 }
+setInterval(heart,300);
 
-const canvas = document.getElementById('threadCanvas');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+const canvas=document.getElementById('threadCanvas');
+const ctx=canvas.getContext('2d');
 
-let t = 0;
-function drawThread(){
+function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+let t=0;
+function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.beginPath();
-    ctx.strokeStyle = "red";
-    ctx.lineWidth = 3;
-    for(let y=0; y<canvas.height; y+=10){
-        let x = 150 + Math.sin((y+t)/40)*30;
+    ctx.strokeStyle="red";
+    ctx.lineWidth=3;
+    for(let y=0;y<canvas.height;y+=10){
+        let x=150+Math.sin((y+t)/40)*30;
         ctx.lineTo(x,y);
     }
     ctx.stroke();
     t+=2;
-    requestAnimationFrame(drawThread);
+    requestAnimationFrame(draw);
 }
-drawThread();
+draw();
 </script>
 
 </body>
